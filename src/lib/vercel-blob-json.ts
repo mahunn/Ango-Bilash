@@ -16,7 +16,7 @@ function blobJsonAccess(): "public" | "private" {
 export async function readTextBlob(pathname: string): Promise<string | null> {
   try {
     const access = blobJsonAccess();
-    const result = await get(pathname, { access });
+    const result = await get(pathname, { access, useCache: false });
     if (!result || result.statusCode === 304) return null;
     if (!result.stream) return null;
     return await new Response(result.stream).text();
@@ -33,7 +33,8 @@ export async function writeTextBlob(pathname: string, body: string): Promise<voi
       access,
       addRandomSuffix: false,
       allowOverwrite: true,
-      contentType: "application/json; charset=utf-8"
+      contentType: "application/json; charset=utf-8",
+      cacheControlMaxAge: 0
     });
   } catch (err: any) {
     const msg = err?.message?.toLowerCase() ?? "";
@@ -43,7 +44,8 @@ export async function writeTextBlob(pathname: string, body: string): Promise<voi
         access: "private",
         addRandomSuffix: false,
         allowOverwrite: true,
-        contentType: "application/json; charset=utf-8"
+        contentType: "application/json; charset=utf-8",
+        cacheControlMaxAge: 0
       });
       return;
     }
