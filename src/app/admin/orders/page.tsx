@@ -6,6 +6,7 @@ import { OrderCopyButtons } from "@/components/admin/order-copy-buttons";
 import { isAuthenticated } from "@/lib/auth";
 import { formatDateTimeDhaka } from "@/lib/datetime-bd";
 import { readOrders } from "@/lib/order-store";
+import { toBdInternationalDigits } from "@/lib/phone-bd";
 
 type OrdersPageProps = {
   searchParams?: Promise<{
@@ -162,7 +163,7 @@ export default async function AdminOrdersPage({ searchParams }: OrdersPageProps)
                   </form>
                   <div className="relative z-10 mt-2 flex flex-wrap gap-2">
                     <a
-                      href={`https://wa.me/${order.customerPhone.replace(/\D/g, "")}?text=${encodeURIComponent(`আপনার অর্ডার ${order.id} নিয়ে যোগাযোগ করা হচ্ছে।`)}`}
+                      href={`https://wa.me/${toBdInternationalDigits(order.customerPhone)}?text=${encodeURIComponent(`আপনার অর্ডার ${order.id} নিয়ে যোগাযোগ করা হচ্ছে।`)}`}
                       className="min-h-12 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                     >
                       WhatsApp

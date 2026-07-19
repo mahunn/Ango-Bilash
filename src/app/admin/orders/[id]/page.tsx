@@ -5,6 +5,7 @@ import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
 import { isAuthenticated } from "@/lib/auth";
 import { formatDateTimeDhaka } from "@/lib/datetime-bd";
 import { readOrders } from "@/lib/order-store";
+import { toBdInternationalDigits } from "@/lib/phone-bd";
 
 type OrderDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -24,11 +25,11 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const whatsappText = encodeURIComponent(
     `Hello ${order.customerName}, regarding your order ${order.id} for ${order.productTitle}.`
   );
-  const whatsappHref = `https://wa.me/${order.customerPhone.replace(/\D/g, "")}?text=${whatsappText}`;
+  const whatsappHref = `https://wa.me/${toBdInternationalDigits(order.customerPhone)}?text=${whatsappText}`;
   const deliveredWhatsappText = encodeURIComponent(
     `Hello ${order.customerName}, your order ${order.id} is now delivered. Thank you for shopping with us.`
   );
-  const deliveredWhatsappHref = `https://wa.me/${order.customerPhone.replace(/\D/g, "")}?text=${deliveredWhatsappText}`;
+  const deliveredWhatsappHref = `https://wa.me/${toBdInternationalDigits(order.customerPhone)}?text=${deliveredWhatsappText}`;
   const callHref = `tel:${order.customerPhone}`;
 
   return (
