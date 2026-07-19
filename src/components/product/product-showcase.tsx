@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { placeOrderAction } from "@/app/order-actions";
@@ -363,9 +363,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                   <span className="rounded-md bg-orange-600 px-2 py-0.5 text-xs font-bold text-white">ছাড়</span>
                 ) : null}
               </div>
-              {savedAmount > 0 ? (
-                <p className="mt-1 text-xs text-slate-200">আপনি সাশ্রয় করছেন {toMoney(savedAmount)}</p>
-              ) : null}
+
 
               <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-700/50 bg-emerald-900/30 px-3 py-1.5 text-sm font-medium text-emerald-300">
                 <span>✓</span>
