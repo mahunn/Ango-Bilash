@@ -1,8 +1,8 @@
 import { get, put } from "@vercel/blob";
 
 /** Pathnames are stable keys in your Blob store (not public URLs). */
-export const PRODUCT_JSON_BLOB_PATH = "glamora/product.json";
-export const ORDERS_JSON_BLOB_PATH = "glamora/orders.json";
+export const PRODUCT_JSON_BLOB_PATH = "angobilash/product.json";
+export const ORDERS_JSON_BLOB_PATH = "angobilash/orders.json";
 
 export function useBlobJsonPersistence(): boolean {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());

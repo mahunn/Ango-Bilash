@@ -75,7 +75,7 @@ export async function updateVariantData(formData: FormData) {
   if (file && file instanceof File && file.size > 0) {
     if (useBlobJsonPersistence()) {
       try {
-        const blob = await put(`glamora/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+        const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
           access: "public",
           addRandomSuffix: false
         });
@@ -83,7 +83,7 @@ export async function updateVariantData(formData: FormData) {
       } catch (err: any) {
         if (err?.message?.includes("private store")) {
           console.warn("[updateVariantData] Public access failed on private store, retrying with private access.");
-          const blob = await put(`glamora/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+          const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
             access: "private",
             addRandomSuffix: false
           });
@@ -182,7 +182,7 @@ export async function uploadVariantImage(formData: FormData) {
 
   if (useBlobJsonPersistence()) {
     try {
-      const blob = await put(`glamora/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+      const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
         access: "public",
         addRandomSuffix: false
       });
@@ -190,7 +190,7 @@ export async function uploadVariantImage(formData: FormData) {
     } catch (err: any) {
       if (err?.message?.includes("private store")) {
         console.warn("[uploadVariantImage] Public access failed on private store, retrying with private access.");
-        const blob = await put(`glamora/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+        const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
           access: "private",
           addRandomSuffix: false
         });

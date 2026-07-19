@@ -13,7 +13,7 @@ html, body {
 
 body {
   font-family: var(--font-ui), Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  @apply bg-zinc-100 text-zinc-900;
+  @apply bg-[#061310] text-slate-100;
 }
 
 .container-page {
@@ -25,7 +25,7 @@ body {
 }
 
 .admin-btn-primary {
-  @apply min-h-12 rounded-2xl bg-gradient-to-b from-violet-600 to-indigo-700 px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-violet-500 hover:to-indigo-600;
+  @apply min-h-12 rounded-2xl bg-gradient-to-b from-emerald-600 to-teal-700 px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:from-emerald-500 hover:to-teal-600;
 }
 
 .admin-btn-dark {
@@ -33,9 +33,9 @@ body {
 }
 
 .admin-input {
-  @apply min-h-12 w-full rounded-2xl border border-transparent bg-zinc-100 px-4 py-3 text-sm outline-none focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100;
+  @apply min-h-12 w-full rounded-2xl border border-transparent bg-zinc-100 px-4 py-3 text-sm outline-none focus:border-emerald-300 focus:bg-white focus:ring-2 focus:ring-emerald-100;
 }
 
 .font-display {
-  font-family: var(--font-display), "Times New Roman", serif;
+  font-family: var(--font-display), var(--font-ui), Inter, system-ui, -apple-system, sans-serif;
 }

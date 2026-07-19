@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useActionState, useEffect, useMemo, useState } from "react";
 import { placeOrderAction } from "@/app/order-actions";
@@ -48,7 +48,7 @@ function toBanglaDigits(n: number | string): string {
 }
 
 export function ProductShowcase({ product }: { product: ProductData }) {
-  const companyName = "Glamora";
+  const companyName = "অঙ্গবিলাস";
   const phoneSource = product.whatsappNumber || product.callNumber;
   const contactDigits = useMemo(() => toBdInternationalDigits(phoneSource), [phoneSource]);
   const displayContact = useMemo(() => formatBdLocalDisplay(phoneSource), [phoneSource]);
@@ -220,7 +220,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
   const reviewCountBn = toBanglaDigits(Math.max(product.reviews.length * 15, 45));
   const displayedReviews = product.reviews.slice(0, 3);
-  const reviewCardTones = ["bg-amber-50", "bg-sky-50", "bg-violet-50"] as const;
+  const reviewCardTones = ["bg-[#0f3027]", "bg-[#0b251e]", "bg-[#13352b]"] as const;
 
   const goPrevImage = () => {
     if (images.length === 0) return;
@@ -232,23 +232,23 @@ export function ProductShowcase({ product }: { product: ProductData }) {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-zinc-100 via-stone-50 to-zinc-100 text-zinc-900 overflow-x-hidden w-full max-w-full">
+    <main className="min-h-screen bg-gradient-to-b from-[#061310] via-[#0a221c] to-[#05100d] text-slate-100 overflow-x-hidden w-full max-w-full">
       <div className="w-full max-w-full overflow-x-hidden relative flex flex-col min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-violet-200/60 bg-gradient-to-b from-white to-violet-50/90 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_6px_20px_-8px_rgba(91,33,182,0.12)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-emerald-950/60 bg-gradient-to-b from-[#0a221c] to-[#061612]/95 shadow-[0_1px_0_rgba(255,255,255,0.03)_inset,0_6px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md">
         <div className="container-page flex min-h-12 sm:min-h-14 items-center justify-between gap-1.5 sm:gap-3 py-1.5 sm:py-2.5">
           <div className="flex items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.jpeg"
               alt={companyName}
-              className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover shadow-md ring-2 ring-white ring-offset-2 ring-offset-violet-100"
+              className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover shadow-md ring-2 ring-emerald-400/30 ring-offset-2 ring-offset-[#0a221c]"
             />
-            <p className="font-display text-sm sm:text-base md:text-lg font-semibold tracking-tight text-violet-800">{companyName}</p>
+            <p className="font-display text-sm sm:text-base md:text-lg font-semibold tracking-tight text-emerald-300">{companyName}</p>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={callLink}
-              className="hidden items-center gap-1.5 text-sm text-slate-600 transition hover:text-violet-800 sm:flex"
+              className="hidden items-center gap-1.5 text-sm text-slate-200 transition hover:text-emerald-300 sm:flex"
             >
               <span aria-hidden>📞</span>
               <span className="font-medium tabular-nums">{displayContact}</span>
@@ -268,8 +268,8 @@ export function ProductShowcase({ product }: { product: ProductData }) {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start">
           {/* Left: sticky gallery */}
           <aside className="lg:sticky lg:top-[4.5rem] lg:self-start">
-            <div className="overflow-hidden rounded-3xl bg-white p-3 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-4">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
+            <div className="overflow-hidden rounded-3xl bg-[#0b251e] p-3 shadow-[0_8px_30px_rgb(0,0,0,0.4)] ring-1 ring-brand-border md:p-4">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-emerald-950/70">
                 {activeImage ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -278,7 +278,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-sm text-slate-400">কোনো ছবি নেই</div>
+                  <div className="flex h-full items-center justify-center text-sm text-slate-300">কোনো ছবি নেই</div>
                 )}
                 {discountBadgeBn ? (
                   <span className="absolute left-3 top-3 rounded-lg bg-orange-600 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
@@ -290,7 +290,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                     <button
                       type="button"
                       onClick={goPrevImage}
-                      className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-slate-800 shadow-md ring-1 ring-slate-200 hover:bg-white"
+                      className="absolute left-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-emerald-100 shadow-md ring-1 ring-emerald-400/10 hover:bg-black/80"
                       aria-label="আগের ছবি"
                     >
                       ‹
@@ -298,7 +298,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                     <button
                       type="button"
                       onClick={goNextImage}
-                      className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-slate-800 shadow-md ring-1 ring-slate-200 hover:bg-white"
+                      className="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-emerald-100 shadow-md ring-1 ring-emerald-400/10 hover:bg-black/80"
                       aria-label="পরের ছবি"
                     >
                       ›
@@ -327,7 +327,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                               setImageIndex(imgIdx);
                             }}
                             className={`relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
-                              selected ? "border-violet-500 shadow-md ring-2 ring-violet-100" : "border-slate-200 opacity-90 hover:opacity-100"
+                              selected ? "border-emerald-400 shadow-md ring-2 ring-emerald-400/20" : "border-brand-border opacity-80 hover:opacity-100"
                             }`}
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -344,19 +344,19 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
           {/* Right: details + selection + form */}
           <div className="space-y-6">
-            <div className="rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-6">
-              <p className="text-sm font-semibold text-violet-600">{companyName}</p>
-              <h1 className="font-display mt-1 text-2xl font-bold leading-tight text-slate-900 md:text-3xl">{product.title}</h1>
+            <div className="rounded-3xl bg-[#0b251e] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.4)] ring-1 ring-brand-border md:p-6">
+              <p className="text-sm font-semibold text-emerald-400">{companyName}</p>
+              <h1 className="font-display mt-1 text-2xl font-bold leading-tight text-emerald-50 md:text-3xl">{product.title}</h1>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-orange-400">
                 <span className="text-base tracking-tight">★★★★★</span>
-                <span className="text-sm text-slate-500">({reviewCountBn} রিভিউ)</span>
+                <span className="text-sm text-slate-200">({reviewCountBn} রিভিউ)</span>
               </div>
 
               <div className="mt-4 flex flex-wrap items-end gap-3">
                 {product.discountType !== "none" ? (
-                  <p className="text-lg text-slate-400 line-through">{toMoney(product.basePrice)}</p>
+                  <p className="text-lg text-slate-300 line-through">{toMoney(product.basePrice)}</p>
                 ) : null}
-                <p className="text-3xl font-bold text-violet-600 md:text-4xl">{toMoney(discountedPrice)}</p>
+                <p className="text-3xl font-bold text-emerald-400 md:text-4xl">{toMoney(discountedPrice)}</p>
                 {product.discountType === "percent" ? (
                   <span className="rounded-md bg-orange-600 px-2 py-0.5 text-xs font-bold text-white">-{toBanglaDigits(Math.round(product.discountValue))}%</span>
                 ) : savedAmount > 0 ? (
@@ -364,19 +364,19 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 ) : null}
               </div>
               {savedAmount > 0 ? (
-                <p className="mt-1 text-xs text-slate-500">আপনি সাশ্রয় করছেন {toMoney(savedAmount)}</p>
+                <p className="mt-1 text-xs text-slate-200">আপনি সাশ্রয় করছেন {toMoney(savedAmount)}</p>
               ) : null}
 
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-sm font-medium text-teal-900">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-700/50 bg-emerald-900/30 px-3 py-1.5 text-sm font-medium text-emerald-300">
                 <span>✓</span>
                 <span>স্টকে আছে</span>
               </div>
 
               {featureLines.length > 0 ? (
-                <ul className="mt-5 space-y-2 border-t border-slate-100 pt-5">
+                <ul className="mt-5 space-y-2 border-t border-brand-border pt-5">
                   {featureLines.map((line) => (
-                    <li key={line} className="flex gap-2 text-sm text-slate-700">
-                      <span className="shrink-0 text-violet-500" aria-hidden>
+                    <li key={line} className="flex gap-2 text-sm text-slate-100">
+                      <span className="shrink-0 text-emerald-400" aria-hidden>
                         👗
                       </span>
                       <span>{line}</span>
@@ -421,25 +421,25 @@ export function ProductShowcase({ product }: { product: ProductData }) {
               ].map((item) => (
                 <div 
                   key={item.label} 
-                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-100 bg-white p-1.5 sm:p-2.5 text-center shadow-[0_4px_12px_rgba(0,0,0,0.03)] transition duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
+                  className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-brand-border bg-[#0b251e] p-1.5 sm:p-2.5 text-center shadow-[0_4px_12px_rgba(0,0,0,0.3)] transition duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.4)]"
                 >
                   <span className="text-xl md:text-2xl" aria-hidden>
                     {item.icon}
                   </span>
-                  <span className="text-[9px] font-bold leading-tight text-slate-700 sm:text-xs break-words">{item.label}</span>
+                  <span className="text-[9px] font-bold leading-tight text-slate-100 sm:text-xs break-words">{item.label}</span>
                 </div>
               ))}
             </div>
 
             {/* Color / size Selector (Matches user screenshot) */}
-            <div id="color-selector" className="rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-6">
+            <div id="color-selector" className="rounded-3xl bg-[#0b251e] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.4)] ring-1 ring-brand-border md:p-6">
               <div className="flex items-center gap-2">
                 <span className="text-lg" aria-hidden>
                   🎨
                 </span>
                 <div>
-                  <p className="text-base font-bold text-slate-900">রঙ ও সাইজ সিলেক্ট করুন</p>
-                  <p className="text-xs text-slate-500">একাধিক রঙ সিলেক্ট করতে পারবেন</p>
+                  <p className="text-base font-bold text-emerald-50">রঙ ও সাইজ সিলেক্ট করুন</p>
+                  <p className="text-xs text-slate-200">একাধিক রঙ সিলেক্ট করতে পারবেন</p>
                 </div>
               </div>
 
@@ -454,8 +454,8 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                       onClick={() => handleCardClick(idx)}
                       className={`relative flex flex-col rounded-2xl border p-3.5 transition-all cursor-pointer select-none ${
                         isChecked 
-                          ? "border-violet-600 bg-violet-50/10 ring-1 ring-violet-600" 
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/50"
+                          ? "border-emerald-500 bg-emerald-950/30 ring-1 ring-emerald-500" 
+                          : "border-brand-border bg-[#0f3027] hover:border-emerald-700/60 hover:bg-[#143d32]"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -464,8 +464,8 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                           onClick={(e) => handleCheckboxToggle(idx, e)}
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border-2 transition-all ${
                             isChecked
-                              ? "border-violet-600 bg-violet-600 text-white shadow-sm"
-                              : "border-slate-300 bg-white"
+                              ? "border-emerald-600 bg-emerald-600 text-emerald-50 shadow-sm"
+                              : "border-brand-border bg-[#0f3027]"
                           }`}
                         >
                           {isChecked && (
@@ -477,21 +477,21 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
                         {/* Variant Info */}
                         <div className="min-w-0 flex-1">
-                          <p className="font-bold text-slate-800 text-[15px] sm:text-base leading-snug">{variant.colorName}</p>
+                          <p className="font-bold text-emerald-50 text-[15px] sm:text-base leading-snug">{variant.colorName}</p>
                           <p className="text-xs sm:text-sm mt-0.5">
                             {product.discountType !== "none" ? (
                               <>
-                                <span className="line-through text-slate-400 mr-2">{toMoney(product.basePrice)}</span>{" "}
-                                <span className="font-bold text-violet-700">{toMoney(discountedPrice)}</span>
+                                <span className="line-through text-slate-300 mr-2">{toMoney(product.basePrice)}</span>{" "}
+                                <span className="font-bold text-emerald-400">{toMoney(discountedPrice)}</span>
                               </>
                             ) : (
-                              <span className="font-bold text-violet-700">{toMoney(discountedPrice)}</span>
+                              <span className="font-bold text-emerald-400">{toMoney(discountedPrice)}</span>
                             )}
                           </p>
                         </div>
 
                         {/* Variant Preview Image */}
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 shadow-sm">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-brand-border bg-emerald-950/50 shadow-sm">
                           {previewImage ? (
                             <img src={getDisplayImageUrl(previewImage)} alt="" className="h-full w-full object-cover" />
                           ) : null}
@@ -501,10 +501,10 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                       {/* Sizes Section inside the Card */}
                       {isChecked && (
                         <div 
-                          className="mt-4 border-t border-slate-200/60 pt-3" 
+                          className="mt-4 border-t border-brand-border pt-3" 
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <p className="text-xs font-bold text-slate-700">সাইজ:</p>
+                          <p className="text-xs font-bold text-slate-100">সাইজ:</p>
                           <div className="mt-2.5 flex flex-wrap gap-2">
                             {variant.sizes.map((s) => {
                               const isSizeSelected = selectedSizes[variant.colorName] === s;
@@ -517,8 +517,8 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                                   }}
                                   className={`min-h-11 min-w-[2.75rem] rounded-xl border px-3.5 py-1.5 text-sm font-bold shadow-sm transition active:scale-95 ${
                                     isSizeSelected
-                                      ? "border-violet-600 bg-violet-600 text-white shadow-md shadow-violet-900/10"
-                                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                                      ? "border-emerald-600 bg-emerald-600 text-white shadow-md shadow-emerald-900/10"
+                                      : "border-brand-border bg-[#0f3027] text-slate-100 hover:border-emerald-700/60 hover:bg-[#143d32]"
                                   }`}
                                 >
                                   {s}
@@ -534,81 +534,80 @@ export function ProductShowcase({ product }: { product: ProductData }) {
               </div>
             </div>
 
-            {/* Order form */}
             <form
               id="order-form"
               action={orderAction}
-              className="space-y-4 rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-6"
+              className="space-y-4 rounded-3xl bg-[#0b251e] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.4)] ring-1 ring-brand-border md:p-6"
             >
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-2 border-b border-brand-border pb-3">
                 <span aria-hidden>📦</span>
-                <p className="text-lg font-bold text-slate-900">অর্ডার করুন</p>
+                <p className="text-lg font-bold text-emerald-50">অর্ডার করুন</p>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
+                  <label className="mb-1 block text-sm font-medium text-slate-100">
                     আপনার নাম <span className="text-red-500">*</span>
                   </label>
                   <input
                     name="customerName"
                     placeholder="আপনার পূর্ণ নাম"
-                    className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                    className="min-h-12 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                     required
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
+                  <label className="mb-1 block text-sm font-medium text-slate-100">
                     মোবাইল নাম্বার <span className="text-red-500">*</span>
                   </label>
                   <input
                     name="customerPhone"
                     placeholder="01XXXXXXXXX"
-                    className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                    className="min-h-12 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-slate-100">
                   পূর্ণ ঠিকানা <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   name="customerAddress"
                   placeholder="বাড়ি, রোড, এলাকা, থানা, জেলা"
-                  className="h-28 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                  className="h-28 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                   required
                 />
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-medium text-slate-700">
+                <p className="mb-2 text-sm font-medium text-slate-100">
                   ডেলিভারি এরিয়া <span className="text-red-500">*</span>
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 py-3 has-[:checked]:border-violet-500 has-[:checked]:bg-violet-50">
+                  <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-brand-border bg-[#0f3027] px-4 py-3 has-[:checked]:border-emerald-500 has-[:checked]:bg-[#143d32]/30">
                     <input 
                       type="radio" 
                       name="deliveryZone" 
                       value="outside" 
                       checked={deliveryZone === "outside"}
                       onChange={() => setDeliveryZone("outside")}
-                      className="h-4 w-4 accent-violet-600" 
+                      className="h-4 w-4 accent-emerald-600" 
                       required 
                     />
-                    <span className="text-sm font-medium text-slate-800">ঢাকা সিটির বাইরে (১৫০ টাকা)</span>
+                    <span className="text-sm font-medium text-slate-200">ঢাকা সিটির বাইরে (১৫০ টাকা)</span>
                   </label>
-                  <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-slate-200 bg-slate-50 px-4 py-3 has-[:checked]:border-violet-500 has-[:checked]:bg-violet-50">
+                  <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 border-brand-border bg-[#0f3027] px-4 py-3 has-[:checked]:border-emerald-500 has-[:checked]:bg-[#143d32]/30">
                     <input 
                       type="radio" 
                       name="deliveryZone" 
                       value="inside" 
                       checked={deliveryZone === "inside"}
                       onChange={() => setDeliveryZone("inside")}
-                      className="h-4 w-4 accent-violet-600" 
+                      className="h-4 w-4 accent-emerald-600" 
                     />
-                    <span className="text-sm font-medium text-slate-800">ঢাকা সিটির ভিতরে (৮০ টাকা)</span>
+                    <span className="text-sm font-medium text-slate-200">ঢাকা সিটির ভিতরে (৮০ টাকা)</span>
                   </label>
                 </div>
               </div>
@@ -620,48 +619,48 @@ export function ProductShowcase({ product }: { product: ProductData }) {
               
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">নোট (ঐচ্ছিক)</label>
+                  <label className="mb-1 block text-sm font-medium text-slate-100">নোট (ঐচ্ছিক)</label>
                   <input
                     name="note"
                     placeholder="বিশেষ নির্দেশনা"
-                    className="min-h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100"
+                    className="min-h-12 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
 
               {/* Items List - Shows selected colors and sizes directly with quantity modifiers */}
               {orderItems.length > 0 ? (
-                <div className="rounded-2xl border border-violet-100 bg-violet-50/20 p-4">
-                  <p className="text-sm font-bold text-slate-800 mb-3">অর্ডারকৃত আইটেমসমূহ:</p>
+                <div className="rounded-2xl border border-emerald-800/40 bg-emerald-950/20 p-4">
+                  <p className="text-sm font-bold text-emerald-50 mb-3">অর্ডারকৃত আইটেমসমূহ:</p>
                   <div className="space-y-2">
-                    {orderItems.map((item, idx) => (
-                      <div key={`${item.color}-${item.size}-${idx}`} className="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm animate-fadeIn">
+                     {orderItems.map((item, idx) => (
+                      <div key={`${item.color}-${item.size}-${idx}`} className="flex items-center justify-between gap-3 bg-[#0f3027] p-3 rounded-xl border border-brand-border shadow-sm animate-fadeIn">
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-slate-900 truncate">{item.color}</p>
-                          <p className="text-xs text-slate-500">সাইজ: {item.size || "সিলেক্ট করা হয়নি"}</p>
+                          <p className="text-sm font-semibold text-emerald-50 truncate">{item.color}</p>
+                          <p className="text-xs text-slate-200">সাইজ: {item.size || "সিলেক্ট করা হয়নি"}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => handleUpdateItemQty(item.color, -1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold transition"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-950/40 text-slate-100 hover:bg-emerald-800/50 font-bold transition"
                           >
                             -
                           </button>
-                          <span className="w-6 text-center text-sm font-semibold text-slate-800 tabular-nums">
+                          <span className="w-6 text-center text-sm font-semibold text-emerald-50 tabular-nums">
                             {toBanglaDigits(item.quantity)}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleUpdateItemQty(item.color, 1)}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold transition"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-950/40 text-slate-100 hover:bg-emerald-800/50 font-bold transition"
                           >
                             +
                           </button>
                           <button
                             type="button"
                             onClick={() => handleRemoveItem(item.color)}
-                            className="ml-2 rounded-lg p-1.5 text-red-500 hover:bg-red-50 hover:text-red-700 transition"
+                            className="ml-2 rounded-lg p-1.5 text-red-400 hover:bg-red-900/30 hover:text-red-300 transition"
                             aria-label="মুছে ফেলুন"
                           >
                             ✕
@@ -673,43 +672,43 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 </div>
               ) : null}
 
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="text-sm font-bold text-slate-800">অর্ডার সামারি</p>
-                  <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+              <div className="rounded-2xl border border-brand-border bg-[#0f3027] p-4">
+                  <p className="text-sm font-bold text-emerald-50">অর্ডার সামারি</p>
+                  <ul className="mt-2 space-y-1.5 text-sm text-slate-200">
                     {orderItems.length > 0 ? (
                       orderItems.map((item, idx) => (
-                        <li key={idx} className="flex justify-between gap-2 border-b border-slate-200/50 pb-1.5 last:border-0 last:pb-0">
+                        <li key={idx} className="flex justify-between gap-2 border-b border-emerald-900/30 pb-1.5 last:border-0 last:pb-0">
                           <span className="break-all sm:break-normal">{item.color} ({item.size || "সাইজ সিলেক্ট করুন"}) x{toBanglaDigits(item.quantity)}</span>
-                          <span className="font-semibold text-slate-900 shrink-0">{toMoney(discountedPrice * item.quantity)}</span>
+                          <span className="font-semibold text-emerald-100 shrink-0">{toMoney(discountedPrice * item.quantity)}</span>
                         </li>
                       ))
                     ) : (
-                      <li className="text-center text-slate-500 py-2">কোনো পণ্য সিলেক্ট করা হয়নি</li>
+                      <li className="text-center text-slate-300 py-2">কোনো পণ্য সিলেক্ট করা হয়নি</li>
                     )}
                     {/* Delivery Charge Line Item */}
                     {orderItems.length > 0 && (
-                      <li className="flex justify-between gap-2 border-b border-slate-200/50 pb-1.5 text-slate-600">
+                      <li className="flex justify-between gap-2 border-b border-emerald-900/30 pb-1.5 text-slate-200">
                         <span>ডেলিভারি চার্জ ({deliveryZone === "inside" ? "ঢাকা সিটি" : "ঢাকার বাইরে"}):</span>
-                        <span className="font-semibold text-slate-900 shrink-0">{toMoney(deliveryCharge)}</span>
+                        <span className="font-semibold text-emerald-100 shrink-0">{toMoney(deliveryCharge)}</span>
                       </li>
                     )}
-                    <li className="flex justify-between gap-2 pt-2 font-bold text-slate-900 border-t border-slate-200">
+                    <li className="flex justify-between gap-2 pt-2 font-bold text-emerald-100 border-t border-brand-border">
                       <span>মোট পরিমাণ:</span>
                       <span className="shrink-0">{toBanglaDigits(totalQuantity)} পিস</span>
                     </li>
-                    <li className="flex justify-between gap-2 font-bold text-violet-700 text-base">
+                    <li className="flex justify-between gap-2 font-bold text-emerald-400 text-base">
                       <span>সর্বমোট মূল্য:</span>
                       <span className="shrink-0">{toMoney(totalPrice)}</span>
                     </li>
                   </ul>
                 {orderItems.some(item => !item.size) && orderItems.length > 0 ? (
-                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-amber-700/40 bg-amber-900/20 px-3 py-2 text-xs text-amber-300">
                     <span aria-hidden>⚠️</span>
                     অনুগ্রহ করে প্রতিটি সিলেক্ট করা রঙের সাইজ সিলেক্ট করুন
                   </p>
                 ) : null}
                 {orderItems.length === 0 ? (
-                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900">
+                  <p className="mt-3 flex items-start gap-2 rounded-xl border border-red-700/40 bg-red-900/20 px-3 py-2 text-xs text-red-300">
                     <span aria-hidden>⚠️</span>
                     অনুগ্রহ করে অন্তত একটি রঙ ও সাইজ সিলেক্ট করুন
                   </p>
@@ -717,19 +716,19 @@ export function ProductShowcase({ product }: { product: ProductData }) {
               </div>
 
               {orderState.error ? <p className="text-sm text-red-600">{orderState.error}</p> : null}
-              {orderState.success ? <p className="text-sm text-teal-700">{orderState.success}</p> : null}
+              {orderState.success ? <p className="text-sm text-emerald-400">{orderState.success}</p> : null}
 
               <button
                 type="submit"
                 disabled={orderPending || orderItems.length === 0 || orderItems.some(item => !item.size)}
-                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3.5 text-base font-bold text-white shadow-md shadow-indigo-900/20 hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3.5 text-base font-bold text-white shadow-md shadow-emerald-900/20 hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span aria-hidden>✓</span>
                 {orderPending ? "প্রক্রিয়াধীন..." : "অর্ডার কনফার্ম করুন"}
               </button>
-              <p className="flex items-center justify-center gap-2 text-center text-xs text-slate-500">
+              <p className="flex items-center justify-center gap-2 text-center text-xs text-slate-200">
                 <span aria-hidden>🔒</span>
-                আপনার তথ্য সম্পূর্ণ সুরক্ষিত
+                Your information is fully secure
               </p>
             </form>
           </div>
@@ -737,28 +736,28 @@ export function ProductShowcase({ product }: { product: ProductData }) {
       </section>
 
       {/* FAQ + reviews: full-width band at bottom */}
-      <div className="w-full border-t border-slate-200 bg-slate-100">
+      <div className="w-full border-t border-brand-border bg-[#05100d]">
         <div className="container-page mx-auto max-w-6xl space-y-8 py-10 pb-28 md:space-y-10 md:py-14 md:pb-14">
-          <section className="w-full rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-8 lg:p-10">
-            <h2 className="text-center text-lg font-bold text-slate-900 md:text-xl">
-              <span className="text-violet-600" aria-hidden>
+          <section className="w-full rounded-3xl bg-[#0b251e] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] ring-1 ring-brand-border md:p-8 lg:p-10">
+            <h2 className="text-center text-lg font-bold text-emerald-50 md:text-xl">
+              <span className="text-emerald-400" aria-hidden>
                 ❓
               </span>{" "}
               সাধারণ প্রশ্নাবলী
             </h2>
             <div className="mx-auto mt-6 w-full max-w-4xl space-y-2 md:mt-8">
               {product.faqs.map((item, idx) => (
-                <div key={`${item.question}-${idx}`} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <div key={`${item.question}-${idx}`} className="overflow-hidden rounded-2xl border border-brand-border bg-[#0f3027]">
                   <button
                     type="button"
                     onClick={() => setFaqOpenIndex((prev) => (prev === idx ? null : idx))}
                     className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3.5 text-left md:px-5 md:py-4"
                   >
-                    <span className="text-sm font-semibold text-slate-800 md:text-base">{item.question}</span>
-                    <span className="shrink-0 text-slate-400">{faqOpenIndex === idx ? "⌃" : "⌄"}</span>
+                    <span className="text-sm font-semibold text-emerald-50 md:text-base">{item.question}</span>
+                    <span className="shrink-0 text-slate-300">{faqOpenIndex === idx ? "⌃" : "⌄"}</span>
                   </button>
                   {faqOpenIndex === idx ? (
-                    <p className="border-t border-slate-100 px-4 py-3 text-sm leading-relaxed text-slate-600 md:px-5 md:text-base">
+                    <p className="border-t border-brand-border px-4 py-3 text-sm leading-relaxed text-slate-200 md:px-5 md:text-base">
                       {item.answer}
                     </p>
                   ) : null}
@@ -768,8 +767,8 @@ export function ProductShowcase({ product }: { product: ProductData }) {
           </section>
 
           {displayedReviews.length > 0 ? (
-            <section className="w-full rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] ring-1 ring-slate-100 md:p-8 lg:p-10">
-              <h2 className="text-center text-lg font-bold text-slate-900 md:text-xl">
+            <section className="w-full rounded-3xl bg-[#0b251e] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.3)] ring-1 ring-brand-border md:p-8 lg:p-10">
+              <h2 className="text-center text-lg font-bold text-emerald-50 md:text-xl">
                 <span className="text-orange-400" aria-hidden>
                   ⭐
                 </span>{" "}
@@ -779,12 +778,12 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 {displayedReviews.map((rev, idx) => (
                   <article
                     key={`${rev.author}-${idx}`}
-                    className={`flex flex-col rounded-2xl border border-slate-100 p-4 md:p-5 ${reviewCardTones[idx % reviewCardTones.length]}`}
+                    className={`flex flex-col rounded-2xl border border-brand-border p-4 md:p-5 ${reviewCardTones[idx % reviewCardTones.length]}`}
                   >
                     <p className="text-orange-400">{Array.from({ length: Math.min(5, rev.rating) }).map(() => "★").join("")}</p>
-                    <p className="mt-2 text-sm font-semibold text-slate-900 md:text-base">খুবই সন্তুষ্ট!</p>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-700 md:text-[15px]">{rev.text}</p>
-                    <p className="mt-4 text-xs font-semibold text-slate-600 md:text-sm">
+                    <p className="mt-2 text-sm font-semibold text-emerald-50 md:text-base">খুবই সন্তুষ্ট!</p>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-100 md:text-[15px]">{rev.text}</p>
+                    <p className="mt-4 text-xs font-semibold text-slate-200 md:text-sm">
                       — {rev.author}, {rev.location}
                     </p>
                   </article>
@@ -794,19 +793,19 @@ export function ProductShowcase({ product }: { product: ProductData }) {
           ) : null}
 
           {/* Stats strip — full width above footer (reference layout) */}
-          <div className="w-full rounded-2xl bg-white px-4 py-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-slate-100 md:rounded-3xl md:px-8 md:py-10">
+          <div className="w-full rounded-2xl bg-[#0b251e] px-4 py-8 shadow-[0_8px_30px_rgb(0,0,0,0.3)] ring-1 ring-brand-border md:rounded-3xl md:px-8 md:py-10">
             <div className="mx-auto grid max-w-4xl grid-cols-3 gap-1.5 text-center sm:gap-8">
               <div>
-                <p className="text-xl font-bold text-violet-600 sm:text-2xl md:text-3xl">৫.০</p>
-                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-600 sm:text-xs md:text-sm">গড় রেটিং</p>
+                <p className="text-xl font-bold text-emerald-400 sm:text-2xl md:text-3xl">৫.০</p>
+                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-200 sm:text-xs md:text-sm">গড় রেটিং</p>
               </div>
               <div>
-                <p className="text-xl font-bold text-teal-600 sm:text-2xl md:text-3xl">১২০০+</p>
-                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-600 sm:text-xs md:text-sm">সন্তুষ্ট গ্রাহক</p>
+                <p className="text-xl font-bold text-teal-400 sm:text-2xl md:text-3xl">১২০০+</p>
+                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-200 sm:text-xs md:text-sm">সন্তুষ্ট গ্রাহক</p>
               </div>
               <div>
-                <p className="text-xl font-bold text-cyan-600 sm:text-2xl md:text-3xl">৯৯%</p>
-                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-600 sm:text-xs md:text-sm">ইতিবাচক রিভিউ</p>
+                <p className="text-xl font-bold text-cyan-400 sm:text-2xl md:text-3xl">৯৯%</p>
+                <p className="mt-1 text-[9px] font-bold leading-tight text-slate-200 sm:text-xs md:text-sm">ইতিবাচক রিভিউ</p>
               </div>
             </div>
           </div>
@@ -814,11 +813,11 @@ export function ProductShowcase({ product }: { product: ProductData }) {
       </div>
 
       {/* Site footer */}
-      <footer className="relative w-full overflow-hidden border-t border-white/[0.06] bg-gradient-to-b from-slate-950 via-[#0d1320] to-[#080c14] pb-24 text-white md:pb-0">
+      <footer className="relative w-full overflow-hidden border-t border-brand-border bg-gradient-to-b from-[#05100d] via-[#030b09] to-[#010403] pb-24 text-emerald-50 md:pb-0">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139,92,246,0.14), transparent 55%)"
+            backgroundImage: "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16,185,129,0.12), transparent 55%)"
           }}
         />
         <div className="container-page relative mx-auto py-14 md:py-20 lg:py-24">
@@ -829,17 +828,17 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 <img
                   src="/logo.jpeg"
                   alt=""
-                  className="h-12 w-12 rounded-full object-cover shadow-lg ring-2 ring-white/15 ring-offset-2 ring-offset-slate-950"
+                  className="h-12 w-12 rounded-full object-cover shadow-lg ring-2 ring-emerald-400/20 ring-offset-2 ring-offset-[#05100d]"
                 />
                 <div>
-                  <p className="font-display text-2xl font-semibold tracking-tight text-white md:text-3xl">{companyName}</p>
-                  <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.28em] text-slate-500">Premium fashion</p>
+                  <p className="font-display text-2xl font-semibold tracking-tight text-emerald-50 md:text-3xl">{companyName}</p>
+                  <p className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.28em] text-slate-300">Premium fashion</p>
                 </div>
               </div>
 
               <a
                 href={callLink}
-                className="group mt-6 inline-flex items-center gap-3 text-base font-medium tracking-tight text-white transition hover:text-orange-200"
+                className="group mt-6 inline-flex items-center gap-3 text-base font-medium tracking-tight text-emerald-100 transition hover:text-orange-200"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500/20 text-orange-300 ring-1 ring-orange-400/35 transition group-hover:bg-orange-500/30">
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -853,24 +852,36 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 <span className="tabular-nums">{displayContact}</span>
               </a>
 
-              <p className="mt-4 text-sm font-light leading-relaxed text-slate-400 md:text-[15px]">
-                ক্যাশ অন ডেলিভারি <span className="mx-2 text-slate-600">|</span> সারাদেশে ডেলিভারি
+              <div className="mt-4 flex flex-col items-center gap-2 text-xs sm:text-sm text-slate-200">
+                <p className="flex items-center gap-1.5">
+                  <span className="text-slate-300" aria-hidden>📍</span> Mirpur 10, Dhaka
+                </p>
+                <a
+                  href="mailto:arambar.saili@gmail.com"
+                  className="flex items-center gap-1.5 hover:text-orange-200 transition"
+                >
+                  <span className="text-slate-300" aria-hidden>✉️</span> arambar.saili@gmail.com
+                </a>
+              </div>
+
+              <p className="mt-4 text-sm font-light leading-relaxed text-slate-200 md:text-[15px]">
+                ক্যাশ অন ডেলিভারি <span className="mx-2 text-slate-200">|</span> সারাদেশে ডেলিভারি
               </p>
 
               <div className="mt-6 h-px w-16 bg-gradient-to-r from-transparent via-orange-400/70 to-transparent mx-auto" aria-hidden />
 
-              <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-600">
+              <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-200">
                 © {new Date().getFullYear()} সর্বস্বত্ব সংরক্ষিত
               </p>
             </div>
 
             <div className="flex flex-col items-center justify-center gap-2 text-center">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-slate-500">Developed by</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.38em] text-slate-300">Developed by</p>
               <a
                 href="https://websy.bd"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-1 rounded-2xl p-0 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400/60"
+                className="group flex flex-col items-center gap-1 rounded-2xl p-0 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400/60"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -878,7 +889,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                   alt="Websy"
                   className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
-                <span className="text-xs font-normal tracking-wide text-white/70 transition group-hover:text-violet-200">
+                <span className="text-xs font-normal tracking-wide text-white/70 transition group-hover:text-emerald-200">
                   websy.bd
                 </span>
               </a>
@@ -889,13 +900,13 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
       <a
         href={whatsappLink}
-        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_32px_rgba(37,211,102,0.45)] ring-2 ring-white/90 transition hover:scale-105 hover:bg-[#20BD5A] hover:shadow-[0_12px_40px_rgba(37,211,102,0.55)] md:bottom-8"
+        className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_32px_rgba(37,211,102,0.45)] ring-2 ring-emerald-400/30 transition hover:scale-105 hover:bg-[#20BD5A] hover:shadow-[0_12px_40px_rgba(37,211,102,0.55)] md:bottom-8"
         aria-label="WhatsApp এ চ্যাট করুন"
       >
         <WhatsAppIcon className="h-8 w-8" />
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/90 p-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-border bg-[#061310]/95 p-3 backdrop-blur-md md:hidden">
         <div className="flex gap-2 max-w-6xl mx-auto px-4">
           <a
             href="#color-selector"

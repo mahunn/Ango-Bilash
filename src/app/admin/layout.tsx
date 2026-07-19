@@ -11,7 +11,7 @@ export default async function AdminLayout({
       <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
-            <p className="text-sm text-slate-500">Glamora</p>
+            <p className="text-sm text-slate-500">Ango Bilash</p>
             <h1 className="text-lg font-semibold text-slate-900">Admin Panel</h1>
           </div>
           <AdminNav />

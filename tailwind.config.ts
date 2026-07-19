@@ -6,10 +6,11 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#f5f3ff",
-          500: "#7c3aed",
-          600: "#6d28d9",
-          700: "#5b21b6"
+          50: "#ecfdf5",
+          500: "#10b981",
+          600: "#059669",
+          700: "#047857",
+          border: "#123c30"
         },
         accent: {
           400: "#fb923c",

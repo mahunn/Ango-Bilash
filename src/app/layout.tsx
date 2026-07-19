@@ -7,8 +7,8 @@ import "./globals.css";
 import type { Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "Glamora",
-  description: "Glamora product landing and admin panel"
+  title: "অঙ্গবিলাস (Ango Bilash)",
+  description: "অঙ্গবিলাস (Ango Bilash) Premium fashion landing page and admin panel"
 };
 
 export const viewport: Viewport = {

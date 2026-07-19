@@ -1,4 +1,4 @@
-# Single Product Landing - Day 1
+# Ango Bilash - Landing Page
 
 This project contains Day 1 setup:
 
@@ -34,4 +34,4 @@ npm run dev
 
 Current Day 1 auth uses env-based admin credentials (`ADMIN_ID` + `ADMIN_PASSWORD`) for fast setup.
 In a later phase, we can switch fully to database-backed hashed admin accounts.
-# landing-page1
+

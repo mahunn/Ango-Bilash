@@ -18,7 +18,7 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const PRODUCT_JSON_BLOB_PATH = "glamora/product.json";
+const PRODUCT_JSON_BLOB_PATH = "angobilash/product.json";
 
 async function run() {
   try {

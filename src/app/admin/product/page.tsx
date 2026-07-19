@@ -26,7 +26,7 @@ export default async function AdminProductPage() {
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">পণ্য সেটিংস (Product Settings)</h2>
           <p className="text-sm text-slate-500 mt-1">এখানে পণ্যের মূল্য, বিবরণ, রঙ, সাইজ ও ছবি পরিবর্তন করতে পারবেন।</p>
         </div>
-        <div className="rounded-xl bg-violet-50 px-4 py-2 text-xs font-medium text-violet-700 self-start md:self-auto border border-violet-100/50 shadow-sm">
+        <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-700 self-start md:self-auto border border-emerald-100/50 shadow-sm">
           ✨ এই পেজে করা পরিবর্তন সাথে সাথে ল্যান্ডিং পেজে দেখাবে।
         </div>
       </div>
@@ -128,12 +128,12 @@ export default async function AdminProductPage() {
                           name="imageFile"
                           type="file"
                           accept="image/*"
-                          className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100 cursor-pointer"
+                          className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer"
                         />
                         <p className="text-[10px] text-slate-400 mt-1">পণ্যটির কোনো নতুন ছবি যোগ করতে চাইলে এখান থেকে ফাইল সিলেক্ট করুন।</p>
                       </div>
 
-                      <button className="w-full min-h-11 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm hover:shadow-md transition duration-200">
+                      <button className="w-full min-h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm hover:shadow-md transition duration-200">
                         ভ্যারিয়েন্ট আপডেট করুন (সেভ)
                       </button>
                     </form>
@@ -221,7 +221,7 @@ export default async function AdminProductPage() {
 
             {/* Add new variant */}
             <form action={addVariant} className="pt-2">
-              <button className="w-full min-h-12 rounded-2xl border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/30 hover:bg-indigo-50/70 text-indigo-700 font-bold text-sm transition duration-200 flex items-center justify-center gap-1.5">
+              <button className="w-full min-h-12 rounded-2xl border-2 border-dashed border-emerald-300 hover:border-emerald-500 bg-emerald-50/30 hover:bg-emerald-50/70 text-emerald-700 font-bold text-sm transition duration-200 flex items-center justify-center gap-1.5">
                 <span>➕</span> নতুন কালার ভ্যারিয়েন্ট যোগ করুন
               </button>
             </form>

@@ -47,8 +47,8 @@ const defaultData: ProductData = {
   basePrice: 1750,
   discountType: "flat",
   discountValue: 80,
-  whatsappNumber: "8801792110636",
-  callNumber: "8801792110636",
+  whatsappNumber: "8801918764460",
+  callNumber: "8801918764460",
   variants: [
     {
       colorName: "Navy Blue",

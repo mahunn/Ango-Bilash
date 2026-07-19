@@ -20,7 +20,7 @@ export function LoginForm() {
         <input
           id="adminId"
           name="adminId"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none ring-brand-600 focus:ring-2"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none ring-emerald-600 focus:ring-2"
           placeholder="admin"
         />
       </div>
@@ -33,14 +33,14 @@ export function LoginForm() {
           id="password"
           name="password"
           type="password"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none ring-brand-600 focus:ring-2"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none ring-emerald-600 focus:ring-2"
           placeholder="********"
         />
       </div>
 
       {state.error ? <p className="text-sm text-red-600">{state.error}</p> : null}
 
-      <button type="submit" disabled={pending} className="w-full rounded-lg bg-violet-600 px-4 py-2 font-medium text-white hover:bg-violet-500 disabled:opacity-60">
+      <button type="submit" disabled={pending} className="w-full rounded-lg bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-500 disabled:opacity-60">
         {pending ? "প্রবেশ করা হচ্ছে..." : "লগইন করুন"}
       </button>
     </form>
