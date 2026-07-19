@@ -36,7 +36,8 @@ export async function writeTextBlob(pathname: string, body: string): Promise<voi
       contentType: "application/json; charset=utf-8"
     });
   } catch (err: any) {
-    if (access === "public" && err?.message?.includes("private store")) {
+    const msg = err?.message?.toLowerCase() ?? "";
+    if (access === "public" && (msg.includes("private") || msg.includes("read access"))) {
       console.warn(`[vercel-blob-json] Public access failed on private store, retrying with private access for "${pathname}".`);
       await put(pathname, body, {
         access: "private",

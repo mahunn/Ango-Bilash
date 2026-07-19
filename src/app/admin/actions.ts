@@ -81,7 +81,8 @@ export async function updateVariantData(formData: FormData) {
         });
         data.variants[variantIndex].images.push(blob.url);
       } catch (err: any) {
-        if (err?.message?.includes("private store")) {
+        const msg = err?.message?.toLowerCase() ?? "";
+        if (msg.includes("private") || msg.includes("read access")) {
           console.warn("[updateVariantData] Public access failed on private store, retrying with private access.");
           const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
             access: "private",
@@ -188,7 +189,8 @@ export async function uploadVariantImage(formData: FormData) {
       });
       data.variants[variantIndex].images.push(blob.url);
     } catch (err: any) {
-      if (err?.message?.includes("private store")) {
+      const msg = err?.message?.toLowerCase() ?? "";
+      if (msg.includes("private") || msg.includes("read access")) {
         console.warn("[uploadVariantImage] Public access failed on private store, retrying with private access.");
         const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
           access: "private",
