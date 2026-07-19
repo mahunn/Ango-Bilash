@@ -7,7 +7,7 @@ export default async function AdminLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 text-slate-800">
       <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-4">
           <div>

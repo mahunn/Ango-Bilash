@@ -7,7 +7,7 @@ export default async function AdminLoginPage() {
   if (authed) redirect("/admin");
 
   return (
-    <main className="container-page flex min-h-screen items-center justify-center py-10">
+    <main className="container-page flex min-h-screen items-center justify-center py-10 text-slate-800">
       <div className="w-full max-w-md">
         <LoginForm />
       </div>

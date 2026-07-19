@@ -56,6 +56,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
   const [activeVariantIndex, setActiveVariantIndex] = useState(0);
   const [imageIndex, setImageIndex] = useState(0);
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   // Delivery zone state (binds to order summary in real-time)
   const [deliveryZone, setDeliveryZone] = useState<"inside" | "outside">("outside");
@@ -199,14 +200,17 @@ export function ProductShowcase({ product }: { product: ProductData }) {
   };
 
   useEffect(() => {
-    if (orderState.success && orderState.purchaseDetails) {
-      trackPurchase({
-        eventId: orderState.purchaseDetails.eventId,
-        value: orderState.purchaseDetails.value,
-        currency: orderState.purchaseDetails.currency,
-        contentName: orderState.purchaseDetails.contentName,
-        numItems: orderState.purchaseDetails.numItems
-      });
+    if (orderState.success) {
+      setShowSuccessModal(true);
+      if (orderState.purchaseDetails) {
+        trackPurchase({
+          eventId: orderState.purchaseDetails.eventId,
+          value: orderState.purchaseDetails.value,
+          currency: orderState.purchaseDetails.currency,
+          contentName: orderState.purchaseDetails.contentName,
+          numItems: orderState.purchaseDetails.numItems
+        });
+      }
     }
   }, [orderState]);
 
@@ -920,8 +924,99 @@ export function ProductShowcase({ product }: { product: ProductData }) {
             WhatsApp
           </a>
         </div>
-        </div>
       </div>
+      </div>
+
+      {showSuccessModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm">
+          {/* Confetti Animation keyframes */}
+          <style dangerouslySetInnerHTML={{__html: `
+            @keyframes fall {
+              0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+              100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+            }
+            @keyframes scaleUp {
+              0% { transform: scale(0.9); opacity: 0; }
+              100% { transform: scale(1); opacity: 1; }
+            }
+            .animate-scaleUp {
+              animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            }
+          `}} />
+
+          {/* Confetti Particles */}
+          {Array.from({ length: 80 }).map((_, i) => {
+            const left = Math.random() * 100;
+            const delay = Math.random() * 4;
+            const duration = Math.random() * 3 + 2.5;
+            const size = Math.random() * 8 + 6;
+            const color = ["#10b981", "#3b82f6", "#ef4444", "#f59e0b", "#ec4899", "#8b5cf6"][Math.floor(Math.random() * 6)];
+            const shape = Math.random() > 0.5 ? "rounded-full" : "rounded-sm";
+            return (
+              <div
+                key={i}
+                className={`fixed top-0 z-50 pointer-events-none ${shape}`}
+                style={{
+                  left: `${left}%`,
+                  width: `${size}px`,
+                  height: `${size * (Math.random() > 0.5 ? 1.5 : 1)}px`,
+                  backgroundColor: color,
+                  animation: `fall ${duration}s linear ${delay}s infinite`,
+                }}
+              />
+            );
+          })}
+
+          <div className="relative w-full max-w-lg rounded-3xl bg-[#0b251e] p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-emerald-800/40 text-slate-100 animate-scaleUp">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-950/50 text-3xl shadow-inner border border-emerald-400/30 text-emerald-400 animate-bounce">
+              🎉
+            </div>
+
+            <h3 className="mt-4 font-display text-xl font-bold text-emerald-300 md:text-2xl">
+              অর্ডারটি সফল হয়েছে!
+            </h3>
+            <p className="mt-2 text-xs text-slate-300">
+              অর্ডার আইডি: <span className="font-semibold text-emerald-400 select-all">{orderState.success?.replace("Order placed successfully: ", "")}</span>
+            </p>
+
+            <div className="mt-5 rounded-2xl bg-[#0f3027] p-4 text-left text-sm border border-emerald-950">
+              <p className="font-semibold text-emerald-100 mb-2 border-b border-emerald-900/30 pb-1.5 flex items-center gap-1">
+                <span>📋</span> অর্ডার বিবরণ:
+              </p>
+              <div className="space-y-2">
+                {orderItems.map((item, idx) => (
+                  <div key={idx} className="flex justify-between text-xs text-slate-200">
+                    <span>{item.color} ({item.size}) x{toBanglaDigits(item.quantity)}</span>
+                    <span className="font-medium">{toMoney(discountedPrice * item.quantity)}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between text-xs text-slate-200 border-t border-emerald-900/30 pt-1.5">
+                  <span>ডেলিভারি চার্জ ({deliveryZone === "inside" ? "ঢাকা সিটি" : "ঢাকার বাইরে"}):</span>
+                  <span>{toMoney(deliveryCharge)}</span>
+                </div>
+                <div className="flex justify-between text-sm font-bold text-emerald-300 border-t border-emerald-900/50 pt-2">
+                  <span>সর্বমোট মূল্য:</span>
+                  <span>{toMoney(totalPrice)}</span>
+                </div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-xs text-slate-300">
+              আমাদের একজন প্রতিনিধি খুব শীঘ্রই আপনার ঠিকানায় পণ্যটি পাঠানোর জন্য মোবাইল নাম্বারে কল করে কনফার্ম করবেন।
+            </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowSuccessModal(false);
+              }}
+              className="mt-6 min-h-12 w-full rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm text-white transition active:scale-95 shadow-md shadow-emerald-900/20"
+            >
+              ঠিক আছে
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
