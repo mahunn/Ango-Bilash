@@ -98,6 +98,15 @@ function nextSerialOrderId(orders: OrderData[]): string {
 
 export async function writeOrders(orders: OrderData[]): Promise<void> {
   const json = JSON.stringify(orders, null, 2);
+
+  // Local disk mirror write (inside try/catch for zero latency local/dev sync, safe on serverless)
+  try {
+    await ensureOrdersFile();
+    await fs.writeFile(ORDERS_FILE, json, "utf-8");
+  } catch {
+    // Disk write might fail on read-only serverless filesystem; ignore if Blob is used
+  }
+
   if (useBlobJsonPersistence()) {
     await writeTextBlob(ORDERS_JSON_BLOB_PATH, json);
     return;
@@ -107,8 +116,6 @@ export async function writeOrders(orders: OrderData[]): Promise<void> {
       "Vercel: add BLOB_READ_WRITE_TOKEN (Storage → Blob). The server filesystem is read-only, so order writes require Blob."
     );
   }
-  await ensureOrdersFile();
-  await fs.writeFile(ORDERS_FILE, json, "utf-8");
 }
 
 export async function createOrder(

@@ -5,7 +5,7 @@ import path from "path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { readOrders, writeOrders } from "@/lib/order-store";
-import { readProductData, writeProductData } from "@/lib/product-store";
+import { readProductData, writeProductData, parseSizes, type ProductData, type ProductVariant } from "@/lib/product-store";
 import { put, del } from "@vercel/blob";
 import { useBlobJsonPersistence } from "@/lib/vercel-blob-json";
 
@@ -23,10 +23,7 @@ function revalidateAdminPaths(orderId?: string) {
 }
 
 function parseLines(input: string): string[] {
-  return input
-    .split("\n")
-    .map((v) => v.trim())
-    .filter(Boolean);
+  return parseSizes(input);
 }
 
 function withNotice(url: string, notice: string, tone: "ok" | "error" = "ok"): string {
@@ -41,6 +38,156 @@ function parseDiscountType(raw: FormDataEntryValue | null): "none" | "flat" | "p
   const s = String(raw ?? "none").trim();
   if (s === "flat" || s === "percent" || s === "none") return s;
   return "none";
+}
+
+function safeFileName(name: string): string {
+  return name.replace(/[^a-zA-Z0-9._-]/g, "_");
+}
+
+async function uploadSingleFile(file: File): Promise<string> {
+  if (useBlobJsonPersistence()) {
+    try {
+      const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+        access: "public",
+        addRandomSuffix: false
+      });
+      return blob.url;
+    } catch (err: any) {
+      const msg = err?.message?.toLowerCase() ?? "";
+      if (msg.includes("private") || msg.includes("read access")) {
+        console.warn("[uploadSingleFile] Public access failed on private store, retrying with private access.");
+        const blob = await put(`angobilash/uploads/${Date.now()}-${safeFileName(file.name)}`, file, {
+          access: "private",
+          addRandomSuffix: false
+        });
+        return blob.url;
+      }
+      throw err;
+    }
+  } else {
+    const uploadDir = path.join(process.cwd(), "public", "uploads");
+    await fs.mkdir(uploadDir, { recursive: true });
+
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const fileName = `${Date.now()}-${safeFileName(file.name)}`;
+    const fullPath = path.join(uploadDir, fileName);
+    await fs.writeFile(fullPath, bytes);
+
+    return `/uploads/${fileName}`;
+  }
+}
+
+export interface SaveProductActionResult {
+  success: boolean;
+  message?: string;
+  error?: string;
+  updatedProduct?: ProductData;
+}
+
+/**
+ * Unified master action to save all product details and variants in a single transaction.
+ * Returns a structured JSON result (success / error) without throwing redirects.
+ */
+export async function saveCompleteProductAction(formData: FormData): Promise<SaveProductActionResult> {
+  try {
+    const current = await readProductData();
+
+    const title = String(formData.get("title") ?? "").trim().slice(0, 120);
+    const description = String(formData.get("description") ?? "").trim().slice(0, 5000);
+    const basePrice = Math.max(0, Number(formData.get("basePrice") ?? 0));
+    const discountType = parseDiscountType(formData.get("discountType"));
+    let discountValue = Math.max(0, Number(formData.get("discountValue") ?? 0));
+    if (discountType === "percent") {
+      discountValue = Math.min(discountValue, 100);
+    }
+    const whatsappNumber = String(formData.get("whatsappNumber") ?? "").replace(/\D/g, "").slice(0, 20);
+    const callNumber = String(formData.get("callNumber") ?? "").replace(/\D/g, "").slice(0, 20);
+
+    const variantsJsonRaw = String(formData.get("variantsJson") ?? "[]");
+    let parsedVariantsRaw: any[] = [];
+    try {
+      parsedVariantsRaw = JSON.parse(variantsJsonRaw);
+    } catch (e) {
+      console.error("Failed to parse variantsJson:", e);
+      return { success: false, error: "ভ্যারিয়েন্ট ডাটা সঠিকভাবে পাওয়া যায়নি।" };
+    }
+
+    const processedVariants: ProductVariant[] = [];
+
+    for (let i = 0; i < parsedVariantsRaw.length; i++) {
+      const vRaw = parsedVariantsRaw[i];
+      const colorName = String(vRaw.colorName ?? "").trim() || `Color ${i + 1}`;
+      const sizes = parseSizes(vRaw.sizes ?? []);
+
+      // Read any newly attached files for this variant
+      const files = formData.getAll(`files_${i}`) as (File | string)[];
+      const actualFiles = files.filter((f): f is File => f instanceof File && f.size > 0);
+
+      // Upload all newly attached files
+      const uploadedUrls: string[] = [];
+      for (const file of actualFiles) {
+        const url = await uploadSingleFile(file);
+        uploadedUrls.push(url);
+      }
+
+      let finalImages: string[] = [];
+
+      if (Array.isArray(vRaw.imageItems)) {
+        // Structured items supporting mixed ordering of existing and new files
+        let uploadedCounter = 0;
+        for (const item of vRaw.imageItems) {
+          if (item.type === "existing" && typeof item.url === "string" && item.url.trim()) {
+            finalImages.push(item.url.trim());
+          } else if (item.type === "new" && uploadedCounter < uploadedUrls.length) {
+            finalImages.push(uploadedUrls[uploadedCounter++]);
+          }
+        }
+        // Append any remaining uploaded files if any
+        while (uploadedCounter < uploadedUrls.length) {
+          finalImages.push(uploadedUrls[uploadedCounter++]);
+        }
+      } else if (Array.isArray(vRaw.images)) {
+        const existing = vRaw.images.filter((img: any) => typeof img === "string" && img.trim());
+        finalImages = [...existing, ...uploadedUrls];
+      } else {
+        finalImages = [...uploadedUrls];
+      }
+
+      processedVariants.push({
+        colorName,
+        sizes,
+        images: finalImages
+      });
+    }
+
+    const updatedProduct: ProductData = {
+      title: title || current.title,
+      description: description !== "" ? description : current.description,
+      basePrice,
+      discountType,
+      discountValue,
+      whatsappNumber: whatsappNumber || current.whatsappNumber,
+      callNumber: callNumber || current.callNumber,
+      variants: processedVariants.length > 0 ? processedVariants : current.variants,
+      faqs: current.faqs,
+      reviews: current.reviews
+    };
+
+    await writeProductData(updatedProduct);
+    revalidateAdminPaths();
+
+    return {
+      success: true,
+      message: "💾 সকল পরিবর্তন সফলভাবে সেভ হয়েছে!",
+      updatedProduct
+    };
+  } catch (err: any) {
+    console.error("[saveCompleteProductAction] error:", err);
+    return {
+      success: false,
+      error: err?.message || "পণ্য সংরক্ষণ করতে সমস্যা হয়েছে।"
+    };
+  }
 }
 
 export async function updateProductBasics(formData: FormData) {
@@ -170,9 +317,6 @@ export async function removeFaq(formData: FormData) {
   redirect(withNotice("/admin/cms", "FAQ মুছে ফেলা হয়েছে"));
 }
 
-function safeFileName(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, "_");
-}
 
 export async function uploadVariantImage(formData: FormData) {
   const data = await readProductData();

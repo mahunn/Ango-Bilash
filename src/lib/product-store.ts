@@ -6,37 +6,18 @@ import {
   useBlobJsonPersistence,
   writeTextBlob
 } from "@/lib/vercel-blob-json";
+import {
+  ProductVariant,
+  ProductFaq,
+  ProductReview,
+  ProductData,
+  parseSizes,
+  coerceDiscountTypeFromJson,
+  calculateFinalPrice
+} from "@/lib/product-types";
 
-export type ProductVariant = {
-  colorName: string;
-  sizes: string[];
-  images: string[];
-};
-
-export type ProductFaq = {
-  question: string;
-  answer: string;
-};
-
-export type ProductReview = {
-  author: string;
-  location: string;
-  rating: number;
-  text: string;
-};
-
-export type ProductData = {
-  title: string;
-  description: string;
-  basePrice: number;
-  discountType: "none" | "flat" | "percent";
-  discountValue: number;
-  whatsappNumber: string;
-  callNumber: string;
-  variants: ProductVariant[];
-  faqs: ProductFaq[];
-  reviews: ProductReview[];
-};
+export type { ProductVariant, ProductFaq, ProductReview, ProductData };
+export { parseSizes, coerceDiscountTypeFromJson, calculateFinalPrice };
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "product.json");
@@ -97,12 +78,14 @@ const defaultData: ProductData = {
   ]
 };
 
-function coerceDiscountTypeFromJson(v: unknown): ProductData["discountType"] {
-  if (v === "flat" || v === "percent" || v === "none") return v;
-  return "none";
-}
-
 function normalizeProductData(data: Partial<ProductData>): ProductData {
+  const rawVariants = Array.isArray(data.variants) ? data.variants : defaultData.variants;
+  const variants: ProductVariant[] = rawVariants.map((v) => ({
+    colorName: String(v.colorName ?? "").trim(),
+    sizes: parseSizes(v.sizes ?? []),
+    images: Array.isArray(v.images) ? v.images.map((img) => String(img).trim()).filter(Boolean) : []
+  }));
+
   return {
     title: data.title ?? defaultData.title,
     description: data.description ?? defaultData.description,
@@ -111,17 +94,10 @@ function normalizeProductData(data: Partial<ProductData>): ProductData {
     discountValue: Number(data.discountValue ?? defaultData.discountValue),
     whatsappNumber: data.whatsappNumber ?? defaultData.whatsappNumber,
     callNumber: data.callNumber ?? defaultData.callNumber,
-    variants: Array.isArray(data.variants) ? data.variants : defaultData.variants,
+    variants: variants.length > 0 ? variants : defaultData.variants,
     faqs: Array.isArray(data.faqs) ? data.faqs : defaultData.faqs,
     reviews: Array.isArray(data.reviews) ? data.reviews : defaultData.reviews
   };
-}
-
-export function calculateFinalPrice(data: ProductData): number {
-  if (data.discountType === "flat") return Math.max(0, data.basePrice - data.discountValue);
-  if (data.discountType === "percent")
-    return Math.max(0, data.basePrice - (data.basePrice * data.discountValue) / 100);
-  return data.basePrice;
 }
 
 async function ensureDataFile() {
@@ -168,7 +144,17 @@ export async function readProductData(): Promise<ProductData> {
 }
 
 export async function writeProductData(data: ProductData): Promise<void> {
-  const json = JSON.stringify(data, null, 2);
+  const normalized = normalizeProductData(data);
+  const json = JSON.stringify(normalized, null, 2);
+
+  // Local disk mirror write (inside try/catch for zero latency local/dev sync, safe on serverless)
+  try {
+    await ensureDataFile();
+    await fs.writeFile(DATA_FILE, json, "utf-8");
+  } catch {
+    // Disk write might fail on read-only serverless filesystem; ignore if Blob is used
+  }
+
   if (useBlobJsonPersistence()) {
     await writeTextBlob(PRODUCT_JSON_BLOB_PATH, json);
     return;
@@ -178,6 +164,4 @@ export async function writeProductData(data: ProductData): Promise<void> {
       "Vercel: add BLOB_READ_WRITE_TOKEN (Storage → Blob in the Vercel dashboard). The server filesystem is read-only, so product/FAQ saves require Blob."
     );
   }
-  await ensureDataFile();
-  await fs.writeFile(DATA_FILE, json, "utf-8");
 }

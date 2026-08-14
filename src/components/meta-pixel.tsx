@@ -22,11 +22,17 @@ declare global {
   }
 }
 
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1363635315929272";
 
 let globalTestEventCode = "";
 
 // ── Event helpers (importable from anywhere) ───────────────────────────────
+
+/** Track a PageView event explicitly. */
+export function trackPageView() {
+  if (typeof window === "undefined" || !window.fbq) return;
+  window.fbq("track", "PageView");
+}
 
 /** Track a ViewContent event (product page view). */
 export function trackViewContent(opts: {

@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { placeOrderAction } from "@/app/order-actions";
 import { formatBdLocalDisplay, toBdInternationalDigits } from "@/lib/phone-bd";
 import type { ProductData } from "@/lib/product-store";
-import { trackPurchase } from "@/components/meta-pixel";
+import { trackInitiateCheckout, trackPurchase, trackViewContent } from "@/components/meta-pixel";
 import { getDisplayImageUrl } from "@/lib/image-helper";
 import type { OrderItem } from "@/lib/order-store";
 
@@ -61,6 +61,9 @@ export function ProductShowcase({ product }: { product: ProductData }) {
   // Delivery zone state (binds to order summary in real-time)
   const [deliveryZone, setDeliveryZone] = useState<"inside" | "outside">("outside");
 
+  // Meta Pixel tracking ref for InitiateCheckout (triggers once per session interaction)
+  const hasInitiatedCheckout = useRef(false);
+
   // Multiple items selection states
   const [selectedColors, setSelectedColors] = useState<Record<string, boolean>>(() => {
     const firstColor = product.variants[0]?.colorName;
@@ -103,6 +106,26 @@ export function ProductShowcase({ product }: { product: ProductData }) {
         ? `-${toBanglaDigits(percentOff)}% ছাড়`
         : "";
 
+  // Track Meta Pixel ViewContent event on mount
+  useEffect(() => {
+    trackViewContent({
+      contentName: product.title,
+      value: discountedPrice,
+      currency: "BDT"
+    });
+  }, [product.title, discountedPrice]);
+
+  // Helper to fire InitiateCheckout once when customer begins engaging
+  const triggerInitiateCheckout = () => {
+    if (!hasInitiatedCheckout.current) {
+      hasInitiatedCheckout.current = true;
+      trackInitiateCheckout({
+        value: totalPrice || discountedPrice,
+        currency: "BDT"
+      });
+    }
+  };
+
   // Compute ordered items dynamically from selection states
   const orderItems = useMemo<OrderItem[]>(() => {
     return product.variants
@@ -137,6 +160,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
   const [orderState, orderAction, orderPending] = useActionState(placeOrderAction, {});
 
   const handleCardClick = (idx: number) => {
+    triggerInitiateCheckout();
     setActiveVariantIndex(idx);
     const variant = product.variants[idx];
     if (!variant) return;
@@ -155,6 +179,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
   const handleCheckboxToggle = (idx: number, e: React.MouseEvent) => {
     e.stopPropagation();
+    triggerInitiateCheckout();
     const variant = product.variants[idx];
     if (!variant) return;
 
@@ -329,6 +354,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                             onClick={() => {
                               setActiveVariantIndex(vIdx);
                               setImageIndex(imgIdx);
+                              handleCardClick(vIdx);
                             }}
                             className={`relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
                               selected ? "border-emerald-400 shadow-md ring-2 ring-emerald-400/20" : "border-brand-border opacity-80 hover:opacity-100"
@@ -389,6 +415,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
 
               <a
                 href="#color-selector"
+                onClick={triggerInitiateCheckout}
                 className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-4 py-3.5 text-base font-bold text-white shadow-md shadow-orange-900/15 transition hover:bg-orange-400"
               >
                 <span aria-hidden>🛒</span>
@@ -515,6 +542,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                                   type="button"
                                   key={s}
                                   onClick={() => {
+                                    triggerInitiateCheckout();
                                     setSelectedSizes((prev) => ({ ...prev, [variant.colorName]: s }));
                                   }}
                                   className={`min-h-11 min-w-[2.75rem] rounded-xl border px-3.5 py-1.5 text-sm font-bold shadow-sm transition active:scale-95 ${
@@ -553,6 +581,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                   </label>
                   <input
                     name="customerName"
+                    onFocus={triggerInitiateCheckout}
                     placeholder="আপনার পূর্ণ নাম"
                     className="min-h-12 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                     required
@@ -564,6 +593,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                   </label>
                   <input
                     name="customerPhone"
+                    onFocus={triggerInitiateCheckout}
                     placeholder="01XXXXXXXXX"
                     className="min-h-12 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                     required
@@ -577,6 +607,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                 </label>
                 <textarea
                   name="customerAddress"
+                  onFocus={triggerInitiateCheckout}
                   placeholder="বাড়ি, রোড, এলাকা, থানা, জেলা"
                   className="h-28 w-full rounded-2xl border border-brand-border bg-[#0f3027] px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-200 focus:border-emerald-500 focus:bg-[#143d32] focus:ring-2 focus:ring-emerald-500/20"
                   required
@@ -594,7 +625,10 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                       name="deliveryZone" 
                       value="outside" 
                       checked={deliveryZone === "outside"}
-                      onChange={() => setDeliveryZone("outside")}
+                      onChange={() => {
+                        triggerInitiateCheckout();
+                        setDeliveryZone("outside");
+                      }}
                       className="h-4 w-4 accent-emerald-600" 
                       required 
                     />
@@ -606,7 +640,10 @@ export function ProductShowcase({ product }: { product: ProductData }) {
                       name="deliveryZone" 
                       value="inside" 
                       checked={deliveryZone === "inside"}
-                      onChange={() => setDeliveryZone("inside")}
+                      onChange={() => {
+                        triggerInitiateCheckout();
+                        setDeliveryZone("inside");
+                      }}
                       className="h-4 w-4 accent-emerald-600" 
                     />
                     <span className="text-sm font-medium text-slate-200">ঢাকা সিটির ভিতরে (৮০ টাকা)</span>
@@ -912,6 +949,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
         <div className="flex gap-2 max-w-6xl mx-auto px-4">
           <a
             href="#color-selector"
+            onClick={triggerInitiateCheckout}
             className="min-h-12 flex-1 rounded-2xl bg-orange-500 px-3 py-3 text-center text-sm font-bold text-white shadow-md"
           >
             অর্ডার করুন

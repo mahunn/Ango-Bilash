@@ -37,7 +37,7 @@ export default function RootLayout({
         {/* Facebook Pixel — loads after interactive, tracks every route change */}
         <Suspense fallback={null}>
           <MetaPixel
-            pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID}
+            pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID || "1363635315929272"}
             testEventCode={process.env.META_TEST_EVENT_CODE}
           />
         </Suspense>
