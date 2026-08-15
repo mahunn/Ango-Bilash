@@ -4,7 +4,7 @@ import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { placeOrderAction } from "@/app/order-actions";
 import { formatBdLocalDisplay, toBdInternationalDigits } from "@/lib/phone-bd";
 import type { ProductData } from "@/lib/product-store";
-import { trackInitiateCheckout, trackPurchase, trackViewContent } from "@/components/meta-pixel";
+import { trackContact, trackInitiateCheckout, trackPurchase, trackViewContent } from "@/components/meta-pixel";
 import { getDisplayImageUrl } from "@/lib/image-helper";
 import type { OrderItem } from "@/lib/order-store";
 
@@ -120,8 +120,10 @@ export function ProductShowcase({ product }: { product: ProductData }) {
     if (!hasInitiatedCheckout.current) {
       hasInitiatedCheckout.current = true;
       trackInitiateCheckout({
+        contentName: product.title,
         value: totalPrice || discountedPrice,
-        currency: "BDT"
+        currency: "BDT",
+        numItems: totalQuantity || 1
       });
     }
   };
@@ -277,6 +279,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={callLink}
+              onClick={() => trackContact({ method: "phone", contentName: product.title })}
               className="hidden items-center gap-1.5 text-sm text-slate-200 transition hover:text-emerald-300 sm:flex"
             >
               <span aria-hidden>📞</span>
@@ -284,6 +287,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
             </a>
             <a
               href={whatsappLink}
+              onClick={() => trackContact({ method: "whatsapp", contentName: product.title })}
               className="inline-flex min-h-9 sm:min-h-11 items-center gap-1.5 sm:gap-2 rounded-full bg-[#25D366] px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-black/15 transition hover:bg-[#20BD5A] hover:shadow-lg"
             >
               <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-white" />
@@ -425,6 +429,7 @@ export function ProductShowcase({ product }: { product: ProductData }) {
               <div className="mt-4 flex justify-center">
                 <a
                   href={callLink}
+                  onClick={() => trackContact({ method: "phone", contentName: product.title })}
                   aria-label={`কল করুন ${displayContact}`}
                   className="inline-flex items-center gap-2 rounded-full bg-orange-700 px-3.5 py-2 pl-3 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600"
                 >
