@@ -78,7 +78,7 @@ export async function sendCapiPurchase(data: CapiPurchaseData): Promise<void> {
         event_name: "Purchase",
         event_time: data.eventTime ?? Math.floor(Date.now() / 1000),
         event_id: data.eventId,
-        event_source_url: data.eventSourceUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? "",
+        event_source_url: data.eventSourceUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://ongobilash.vercel.app/",
         action_source: "website",
         user_data: userData,
         custom_data: {
